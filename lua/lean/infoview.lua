@@ -157,6 +157,7 @@ local FOCUS_AUGROUP = vim.api.nvim_create_augroup('LeanInfoviewFocus', {})
 ---@field private __renderer BufRenderer
 ---@field private __request_update fun(pin: Pin)
 ---@field private __instrumentation PinInstrumentation
+---@field private __update_requested boolean
 ---@field private __update_running boolean
 ---@field private __update_pending boolean
 ---@field private __debug? BufRenderer
@@ -812,7 +813,11 @@ function Infoview:wait(timeout_ms)
       .iter(pins)
       :filter(function(pin)
         local processing = progress.at(pin.__position_params)
-        return pin.loading or processing == progress.Kind.processing
+        return pin.loading
+          or pin.__update_requested
+          or pin.__update_running
+          or pin.__update_pending
+          or processing == progress.Kind.processing
       end)
       :totable()
     return #pins == 0
@@ -950,6 +955,10 @@ end
 ---Directly mark that the infoview has died. What a shame.
 function Infoview:died()
   self.pin.__data_element = components.LSP_HAS_DIED
+  self.pin.loading = false
+  self.pin.__update_requested = false
+  self.pin.__update_pending = false
+  self.pin.__update_running = false
   local params = self.pin.__position_params
   progress.proc_infos[params.textDocument.uri] = {
     {
@@ -957,6 +966,10 @@ function Infoview:died()
       range = { start = params.position, ['end'] = params.position },
     },
   }
+  if self.pin.__element then
+    self.pin.__element:set_children { self.pin.__data_element }
+    self.pin:render()
+  end
   if self.window then
     self.window.o.winhighlight = 'NormalNC:leanInfoLSPDead'
   end
@@ -1254,6 +1267,7 @@ function Pin:new(obj)
       __renderer = pin_renderer,
       __tick = 0,
       __instrumentation = Instrumentation:new(),
+      __update_requested = false,
       __update_running = false,
       __update_pending = false,
       buffer = pin_buffer,
@@ -1262,9 +1276,9 @@ function Pin:new(obj)
   )
   new_pin.infoview = nil -- don't keep reference in this slot
 
-  new_pin.__request_update = throttle(options.update_cooldown, function(pin)
+  new_pin.__request_update = throttle(options.update_cooldown, vim.schedule_wrap(function(pin)
     pin:update()
-  end)
+  end))
 
   new_pin.__infoview:__setup_pin_keymaps(pin_buffer)
 
@@ -1594,6 +1608,7 @@ function Pin:request_update()
     self.__infoview:__update_winhighlight()
     return
   end
+  self.__update_requested = true
   self.__request_update(self)
 end
 
@@ -1618,6 +1633,7 @@ end
 
 ---Queue a pin update, collapsing older queued requests.
 function Pin:queue_update()
+  self.__update_requested = false
   self.__update_pending = true
   self:__drain_update_queue()
 end
@@ -1782,7 +1798,7 @@ end
 function Pin:__update_now()
   log:trace { message = 'updating pin', id = self.id, paused = self.paused, loading = self.loading }
   local iv = self.__infoview
-  if not iv.window then
+  if not iv or not iv.window then
     return
   end
   if self.paused then
@@ -1901,6 +1917,9 @@ end
 --        __update_pin_positions
 local attached_buffers = {}
 
+---@type table<integer, boolean>
+local dead_lsp_buffers = {}
+
 ---Callback when entering a Lean buffer.
 local function infoview_bufenter()
   -- Open an infoview for the current buffer if it isn't already open.
@@ -1957,6 +1976,7 @@ function infoview.enable(opts)
 
       vim.api.nvim_create_autocmd('LspDetach', {
         callback = function()
+          dead_lsp_buffers[bufnr] = true
           local current_infoview = infoview.get_current_infoview()
           if not current_infoview then
             return
@@ -1968,7 +1988,10 @@ function infoview.enable(opts)
       })
 
       vim.api.nvim_create_autocmd('BufEnter', {
-        callback = infoview_bufenter,
+        callback = function(args)
+          dead_lsp_buffers[args.buf] = false
+          infoview_bufenter()
+        end,
         buffer = bufnr,
         group = FOCUS_AUGROUP,
       })
@@ -1983,6 +2006,15 @@ function infoview.enable(opts)
             return
           end
           current_infoview:focus_on_current_buffer()
+          local buffer = Buffer:current()
+          if dead_lsp_buffers[buffer.bufnr] then
+            local cursor = vim.api.nvim_win_get_cursor(0)
+            current_infoview.pin:__update_extmark(buffer, { cursor[1] - 1, cursor[2] })
+            current_infoview.pin:update_position()
+            current_infoview:died()
+          else
+            current_infoview:__update()
+          end
         end,
         buffer = bufnr,
         group = FOCUS_AUGROUP,

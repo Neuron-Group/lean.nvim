@@ -223,7 +223,7 @@ local function benchmark_queue_coalescing()
   local queue_requests = 20
   local synthetic = { started = 0, completed = 0 }
 
-  pin.__update_now = function(self)
+  pin.__update_now = function(_)
     synthetic.started = synthetic.started + 1
     if synthetic.started == 1 then
       release.wait()

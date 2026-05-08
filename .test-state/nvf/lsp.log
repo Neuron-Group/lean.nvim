@@ -1,0 +1,11 @@
+[START][2026-05-08 12:18:53] LSP logging initiated
+[ERROR][2026-05-08 12:18:53] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"info: stderr:\nfatal: unable to access 'https://github.com/leanprover-community/import-graph/': Could not resolve host: github.com (Could not contact DNS servers)\nerror: external command 'git' exited with code 128\nwarning: package configuration has errors, falling back to plain `lean --server`\n"
+[START][2026-05-08 13:54:13] LSP logging initiated
+[ERROR][2026-05-08 13:54:13] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"info: plausible: cloning https://github.com/leanprover-community/plausible\ninfo: stderr:\nCloning into '/home/neuron/Projects/lean.nvim/spec/fixtures/projects/WithWidgets/.lake/packages/plausible'...\nfatal: unable to access 'https://github.com/leanprover-community/plausible/': Could not resolve host: github.com (Could not contact DNS servers)\nerror: external command 'git' exited with code 128\nwarning: package configuration has errors, falling back to plain `lean --server`\n"
+[START][2026-05-08 13:56:00] LSP logging initiated
+[ERROR][2026-05-08 13:56:00] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"info: stderr:\nfatal: unable to access 'https://github.com/leanprover-community/ProofWidgets4/': Could not resolve host: github.com (Could not contact DNS servers)\nerror: external command 'git' exited with code 128\nwarning: package configuration has errors, falling back to plain `lean --server`\n"
+[START][2026-05-08 13:57:35] LSP logging initiated
+[ERROR][2026-05-08 13:57:35] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"info: stderr:\nfatal: unable to access 'https://github.com/leanprover-community/plausible/': Could not resolve host: github.com (Could not contact DNS servers)\nerror: external command 'git' exited with code 128\nwarning: package configuration has errors, falling back to plain `lean --server`\n"
+[START][2026-05-08 15:18:15] LSP logging initiated
+[ERROR][2026-05-08 15:18:15] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"hello from lake stderr\n"
+[ERROR][2026-05-08 15:18:17] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"hello from lean stderr\n"

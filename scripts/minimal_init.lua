@@ -5,6 +5,10 @@ vim.o.shada = ''
 local this_dir = vim.fs.dirname(debug.getinfo(1, 'S').source:sub(2))
 local lean_nvim_dir = vim.fs.dirname(this_dir)
 local packpath = vim.fs.joinpath(lean_nvim_dir, 'packpath/*')
+
+vim.env.XDG_STATE_HOME = vim.fs.joinpath(lean_nvim_dir, '.test-state')
+vim.fn.mkdir(vim.env.XDG_STATE_HOME, 'p')
+
 vim.opt.runtimepath:append(packpath)
 
 -- Doing this unconditionally seems to fail a random indent test?!?!

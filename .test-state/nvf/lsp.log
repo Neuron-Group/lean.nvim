@@ -9,3 +9,20 @@
 [START][2026-05-08 15:18:15] LSP logging initiated
 [ERROR][2026-05-08 15:18:15] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"hello from lake stderr\n"
 [ERROR][2026-05-08 15:18:17] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"hello from lean stderr\n"
+[START][2026-05-09 10:03:13] LSP logging initiated
+[ERROR][2026-05-09 10:03:13] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"warning: failed to query latest release, using existing version 'leanprover/lean4:v4.29.1'\n"
+[START][2026-05-09 10:03:17] LSP logging initiated
+[ERROR][2026-05-09 10:03:17] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"warning: failed to query latest release, using existing version 'leanprover/lean4:v4.29.1'\n"
+[ERROR][2026-05-09 10:03:18] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"resource vanished (error code: 32, broken pipe)\n"
+[START][2026-05-09 10:03:22] LSP logging initiated
+[ERROR][2026-05-09 10:03:22] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"hello from lake stderr\n"
+[ERROR][2026-05-09 10:03:24] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"hello from lean stderr\n"
+[START][2026-05-09 10:04:45] LSP logging initiated
+[ERROR][2026-05-09 10:04:45] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"warning: failed to query latest release, using existing version 'leanprover/lean4:v4.29.1'\n"
+[START][2026-05-09 10:04:48] LSP logging initiated
+[ERROR][2026-05-09 10:04:48] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"warning: "
+[ERROR][2026-05-09 10:04:48] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"failed to query latest release, using existing version 'leanprover/lean4:v4.29.1'\n"
+[ERROR][2026-05-09 10:04:48] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"resource vanished (error code: 32, broken pipe)\n"
+[START][2026-05-09 10:04:52] LSP logging initiated
+[ERROR][2026-05-09 10:04:52] .../lean/stderr.lua:96	"rpc"	"lake"	"stderr"	"hello from lake stderr\n"
+[ERROR][2026-05-09 10:04:53] .../lean/stderr.lua:96	"rpc"	"lean"	"stderr"	"hello from lean stderr\n"

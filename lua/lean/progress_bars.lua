@@ -12,16 +12,23 @@ local ns = vim.api.nvim_create_namespace 'lean.progress'
 local function _update(buffer)
   buffer:clear_namespace(ns)
 
-  for _, proc_info in ipairs(progress.proc_infos[buffer:uri()]) do
-    local start_line = proc_info.range.start.line
-    local end_line = proc_info.range['end'].line
+  local line_count = vim.api.nvim_buf_line_count(buffer.bufnr)
+  if line_count == 0 then
+    return
+  end
 
-    for line = start_line, end_line do
-      buffer:set_extmark(ns, line, 0, {
-        sign_text = options.character,
-        sign_hl_group = 'leanProgressBar',
-        priority = options.priority,
-      })
+  for _, proc_info in ipairs(progress.proc_infos[buffer:uri()]) do
+    local start_line = math.max(proc_info.range.start.line, 0)
+    local end_line = math.min(proc_info.range['end'].line, line_count - 1)
+
+    if start_line <= end_line then
+      for line = start_line, end_line do
+        buffer:set_extmark(ns, line, 0, {
+          sign_text = options.character,
+          sign_hl_group = 'leanProgressBar',
+          priority = options.priority,
+        })
+      end
     end
   end
 end
